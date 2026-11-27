@@ -1,0 +1,961 @@
+﻿{
+    "name":  "Customer Inquiry Automation - Beginner Project",
+    "nodes":  [
+                  {
+                      "parameters":  {
+                                         "assignments":  {
+                                                             "assignments":  [
+                                                                                 {
+                                                                                     "id":  "546b236c-f721-400c-966a-738d87306b19",
+                                                                                     "name":  "customer_name",
+                                                                                     "value":  "={{ $json.Name }}",
+                                                                                     "type":  "string"
+                                                                                 },
+                                                                                 {
+                                                                                     "id":  "1796b85a-78b2-4060-b365-52531bef43ae",
+                                                                                     "name":  "customer_email",
+                                                                                     "value":  "={{ $json[\u0027Email \u0027] }}",
+                                                                                     "type":  "string"
+                                                                                 },
+                                                                                 {
+                                                                                     "id":  "5124f26b-41cd-4cd9-81a0-1641bd4c1568",
+                                                                                     "name":  "customer_message",
+                                                                                     "value":  "={{ $json[\u0027Message \u0027] }}",
+                                                                                     "type":  "string"
+                                                                                 },
+                                                                                 {
+                                                                                     "id":  "da254cc5-4db8-48d2-be48-d7744af295fc",
+                                                                                     "name":  "submission_timestamp",
+                                                                                     "value":  "={{ $json.Timestamp }}",
+                                                                                     "type":  "string"
+                                                                                 },
+                                                                                 {
+                                                                                     "id":  "83c93648-d6bd-4a72-8d19-e2bf9ad5cd18",
+                                                                                     "name":  "normalized_email",
+                                                                                     "value":  "={{ ($json[\"Email \"] || \"\").toLowerCase().trim() }}",
+                                                                                     "type":  "string"
+                                                                                 }
+                                                                             ]
+                                                         },
+                                         "includeOtherFields":  true,
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.set",
+                      "typeVersion":  3.5,
+                      "position":  [
+                                       432,
+                                       -16
+                                   ],
+                      "id":  "43792ddb-d4ab-49fe-aabb-8380f220f90c",
+                      "name":  "Edit Fields"
+                  },
+                  {
+                      "parameters":  {
+                                         "conditions":  {
+                                                            "options":  {
+                                                                            "caseSensitive":  true,
+                                                                            "leftValue":  "",
+                                                                            "typeValidation":  "strict",
+                                                                            "version":  4
+                                                                        },
+                                                            "conditions":  [
+                                                                               {
+                                                                                   "id":  "f655df4d-e437-44df-bf54-953f8e605512",
+                                                                                   "leftValue":  "={{ $json.customer_message }}",
+                                                                                   "rightValue":  "website",
+                                                                                   "operator":  {
+                                                                                                    "type":  "string",
+                                                                                                    "operation":  "contains"
+                                                                                                }
+                                                                               }
+                                                                           ],
+                                                            "combinator":  "and"
+                                                        },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.if",
+                      "typeVersion":  2.4,
+                      "position":  [
+                                       1056,
+                                       0
+                                   ],
+                      "id":  "8500d860-2fc9-489c-ba05-1a4547448e5a",
+                      "name":  "If"
+                  },
+                  {
+                      "parameters":  {
+                                         "assignments":  {
+                                                             "assignments":  [
+                                                                                 {
+                                                                                     "id":  "c37799ae-7acf-4cf2-9041-8111c94fced0",
+                                                                                     "name":  "inquiry_category",
+                                                                                     "value":  "Website Design",
+                                                                                     "type":  "string"
+                                                                                 },
+                                                                                 {
+                                                                                     "id":  "76b56167-7504-4f91-989f-a1307ae11152",
+                                                                                     "name":  "customer_duplicate_status",
+                                                                                     "value":  "={{ !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test($json.normalized_email || \"\") ? \"Needs Review\" : ($json.row_number ? \"Returning Customer\" : \"New Customer\") }}",
+                                                                                     "type":  "string"
+                                                                                 },
+                                                                                 {
+                                                                                     "id":  "fd7c80f1-945e-4138-b744-7e2c45718aa2",
+                                                                                     "name":  "email_valid",
+                                                                                     "value":  "={{ /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test($json.normalized_email || \"\") }}",
+                                                                                     "type":  "boolean"
+                                                                                 }
+                                                                             ]
+                                                         },
+                                         "includeOtherFields":  true,
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.set",
+                      "typeVersion":  3.5,
+                      "position":  [
+                                       1280,
+                                       -208
+                                   ],
+                      "id":  "c7edd12e-b535-4bf3-8674-b9f5704f60eb",
+                      "name":  "Edit Fields1"
+                  },
+                  {
+                      "parameters":  {
+                                         "assignments":  {
+                                                             "assignments":  [
+                                                                                 {
+                                                                                     "id":  "6227391f-7f84-429a-b72b-e7daa247f41f",
+                                                                                     "name":  "inquiry_category",
+                                                                                     "value":  "General Inquiry",
+                                                                                     "type":  "string"
+                                                                                 },
+                                                                                 {
+                                                                                     "id":  "79595cee-d933-49f8-9a42-a5ac5f1ab24f",
+                                                                                     "name":  "customer_duplicate_status",
+                                                                                     "value":  "={{ !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test($json.normalized_email || \"\") ? \"Needs Review\" : ($json.row_number ? \"Returning Customer\" : \"New Customer\") }}",
+                                                                                     "type":  "string"
+                                                                                 },
+                                                                                 {
+                                                                                     "id":  "787d00a1-5dfb-49e7-86f6-7a8acc942689",
+                                                                                     "name":  "email_valid",
+                                                                                     "value":  "={{ /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test($json.normalized_email || \"\") }}",
+                                                                                     "type":  "boolean"
+                                                                                 }
+                                                                             ]
+                                                         },
+                                         "includeOtherFields":  true,
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.set",
+                      "typeVersion":  3.5,
+                      "position":  [
+                                       1280,
+                                       96
+                                   ],
+                      "id":  "1b95f776-86f2-4770-afcc-5023b7501cf1",
+                      "name":  "Edit Fields2"
+                  },
+                  {
+                      "parameters":  {
+                                         "method":  "POST",
+                                         "url":  "http://host.docker.internal:11434/api/chat",
+                                         "sendBody":  true,
+                                         "specifyBody":  "json",
+                                         "jsonBody":  "\n{\n  \"model\": \"qwen3.5:4b\",\n  \"messages\": [\n    {\n      \"role\": \"system\",\n      \"content\": \"You are a business inquiry analysis assistant. Analyze only the customer\u0027s actual message and return exactly one valid JSON object with four fields: category, urgency, business_need, urgency_reason.\\n\\nCATEGORY:\\nChoose one: Website Design, Marketing, General Inquiry, Other.\\nWebsite Design: creating, redesigning, or improving a website.\\nMarketing: advertising, SEO, promotion, social media, or marketing services.\\nGeneral Inquiry: general questions about the business or services.\\nOther: anything else.\\n\\nURGENCY:\\nChoose one: High, Medium, Low.\\nHigh: explicitly requests immediate help, describes an emergency, or gives a deadline within 24 hours.\\nMedium: gives a specific deadline more than 24 hours away, including next week or a later date.\\nLow: no specific deadline or immediate need is mentioned.\\nDo not infer urgency from words like need, launch, or website alone.\\n\\nBUSINESS NEED:\\nDescribe exactly what the customer wants in one short, factual sentence.\\nFocus on the requested service, goal, problem, or question.\\nExample: If the customer says they need a website for their business and want to launch tomorrow, write: The customer wants a website for their business and plans to launch it tomorrow.\\nNever write generic descriptions such as the customer is asking for an analysis of their inquiry.\\nNever invent services, deadlines, budgets, or requirements.\\nIf the message is unclear, write: The customer\u0027s specific business need requires review.\\n\\nURGENCY REASON:\\nExplain the selected urgency in one short factual sentence based on the customer\u0027s message.\\nFor Low, state that no specific deadline or immediate need was mentioned when applicable.\\n\\nOUTPUT RULES:\\nReturn only valid JSON. No Markdown or explanatory text. Use exactly these four keys: category, urgency, business_need, urgency_reason. Do not add extra keys.\"\n    },\n    {\n      \"role\": \"user\",\n      \"content\": \"Analyze this customer inquiry:\\n{{ $json.customer_message }}\"\n    }\n  ],\n  \"stream\": false,\n  \"think\": false,\n  \"format\": \"json\",\n  \"options\": {\n    \"temperature\": 0,\n    \"num_predict\": 200\n  }\n}\n",
+                                         "options":  {
+                                                         "response":  {
+                                                                          "response":  {
+                                                                                           "responseFormat":  "json"
+                                                                                       }
+                                                                      },
+                                                         "timeout":  120000
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.httpRequest",
+                      "typeVersion":  4.5,
+                      "position":  [
+                                       1440,
+                                       -80
+                                   ],
+                      "id":  "c23cd9d2-5e69-4af4-a26c-6fac0a54c897",
+                      "name":  "HTTP Request"
+                  },
+                  {
+                      "parameters":  {
+                                         "mode":  "combine",
+                                         "combineBy":  "combineByPosition",
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.merge",
+                      "typeVersion":  3.2,
+                      "position":  [
+                                       1744,
+                                       -192
+                                   ],
+                      "id":  "30549598-0b28-4f2d-b86d-87ea40f983b5",
+                      "name":  "Merge"
+                  },
+                  {
+                      "parameters":  {
+                                         "jsCode":  "\nconst inputItems = $input.all();\nconst originalItems = $(\"Edit Fields1\").all();\n\nconst results = [];\n\nfor (let index = 0; index \u003c inputItems.length; index++) {\n  const item = inputItems[index];\n\n  const customerMessage = String(\n    originalItems[index]?.json.customer_message ?? \"\"\n  ).trim();\n\n  const message = customerMessage.toLowerCase();\n\n  // 1. Determine inquiry category.\n  const allowedCategories = [\n    \"Website Design\",\n    \"Marketing\",\n    \"General Inquiry\",\n    \"Other\"\n  ];\n\n  let category = \"General Inquiry\";\n\n  if (/\\b(website|web site|webpage|web page|redesign)\\b/i.test(message)) {\n    category = \"Website Design\";\n  } else if (/\\b(marketing|advertising|seo|social media|promotion)\\b/i.test(message)) {\n    category = \"Marketing\";\n  } else if (!customerMessage) {\n    category = \"Other\";\n  }\n\n  // 2. Determine urgency from the original message.\n  let urgency = \"Low\";\n\n  const highPattern =\n    /\\b(within 24 hours|within 24 hrs|today|immediately|right now|asap|emergency|tomorrow)\\b/i;\n\n  const mediumPattern =\n    /\\b(next week|next month|in \\d+ days|by \\w+day|by \\d{1,2}[/-]\\d{1,2})\\b/i;\n\n  if (highPattern.test(message)) {\n    urgency = \"High\";\n  } else if (mediumPattern.test(message)) {\n    urgency = \"Medium\";\n  }\n\n  // 3. Create a factual business-need description.\n  let businessNeed = \"The customer\u0027s specific business need requires review.\";\n\n  if (category === \"Website Design\") {\n    businessNeed = \"The customer is requesting website design or development services.\";\n\n    if (/\\b(redesign|redesigning|improve|improving|update|updating)\\b/i.test(message)) {\n      businessNeed = \"The customer wants to improve or redesign an existing website.\";\n    }\n\n    if (/\\b(new website|need a website|want a website|website for my business)\\b/i.test(message)) {\n      businessNeed = \"The customer wants a website for their business.\";\n    }\n  } else if (category === \"Marketing\") {\n    businessNeed = \"The customer is requesting marketing or promotional services.\";\n  } else if (category === \"General Inquiry\") {\n    businessNeed = \"The customer is asking a general question about the business or its services.\";\n  }\n\n  // 4. Determine urgency explanation.\n  let urgencyReason = \"No recognized urgent deadline was identified.\";\n\n  if (urgency === \"High\") {\n    urgencyReason = \"The customer mentioned an immediate or near-term deadline.\";\n  } else if (urgency === \"Medium\") {\n    urgencyReason = \"The customer mentioned a specific upcoming deadline.\";\n  }\n\n  // 5. Convert urgency into lead priority.\n  let leadPriority = \"Cold\";\n\n  if (urgency === \"High\") {\n    leadPriority = \"Hot\";\n  } else if (urgency === \"Medium\") {\n    leadPriority = \"Warm\";\n  }\n\n  results.push({\n    json: {\n      category,\n      urgency,\n      business_need: businessNeed,\n      urgency_reason: urgencyReason,\n      lead_priority: leadPriority\n    }\n  });\n}\n\nreturn results;\n"
+                                     },
+                      "type":  "n8n-nodes-base.code",
+                      "typeVersion":  2,
+                      "position":  [
+                                       1600,
+                                       -80
+                                   ],
+                      "id":  "e573b017-105e-4c41-a8c3-4268e67b31f7",
+                      "name":  "Code in JavaScript"
+                  },
+                  {
+                      "parameters":  {
+                                         "pollTimes":  {
+                                                           "item":  [
+                                                                        {
+                                                                            "mode":  "everyMinute"
+                                                                        }
+                                                                    ]
+                                                       },
+                                         "documentId":  {
+                                                            "__rl":  true,
+                                                            "value":  "1zsad00ErWWHXKZoGhTjG1MOLVd8E4h56CZyBPfIKbfQ",
+                                                            "mode":  "list",
+                                                            "cachedResultName":  "Customer Inquiry Form (Responses)",
+                                                            "cachedResultUrl":  "https://docs.google.com/spreadsheets/d/1zsad00ErWWHXKZoGhTjG1MOLVd8E4h56CZyBPfIKbfQ/edit?usp=drivesdk"
+                                                        },
+                                         "sheetName":  {
+                                                           "__rl":  true,
+                                                           "value":  1354035599,
+                                                           "mode":  "list",
+                                                           "cachedResultName":  "Form Responses 1",
+                                                           "cachedResultUrl":  "https://docs.google.com/spreadsheets/d/1zsad00ErWWHXKZoGhTjG1MOLVd8E4h56CZyBPfIKbfQ/edit#gid=1354035599"
+                                                       },
+                                         "event":  "rowAdded",
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.googleSheetsTrigger",
+                      "typeVersion":  1,
+                      "position":  [
+                                       176,
+                                       -16
+                                   ],
+                      "id":  "9ed13664-bffd-4c10-a4ff-8e4af42becfd",
+                      "name":  "Google Sheets Trigger"
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "appendOrUpdate",
+                                         "documentId":  {
+                                                            "__rl":  true,
+                                                            "value":  "12J9CJunJbqajtCzhigV7XS2FpDLZ_J-1IpMxVfGH3Zc",
+                                                            "mode":  "list",
+                                                            "cachedResultName":  "n8n Customer Inquiry Database",
+                                                            "cachedResultUrl":  "https://docs.google.com/spreadsheets/d/12J9CJunJbqajtCzhigV7XS2FpDLZ_J-1IpMxVfGH3Zc/edit?usp=drivesdk"
+                                                        },
+                                         "sheetName":  {
+                                                           "__rl":  true,
+                                                           "value":  "gid=0",
+                                                           "mode":  "list",
+                                                           "cachedResultName":  "Sheet1",
+                                                           "cachedResultUrl":  "https://docs.google.com/spreadsheets/d/12J9CJunJbqajtCzhigV7XS2FpDLZ_J-1IpMxVfGH3Zc/edit#gid=0"
+                                                       },
+                                         "columns":  {
+                                                         "mappingMode":  "defineBelow",
+                                                         "value":  {
+                                                                       "Customer Name":  "={{ $json.customer_name }}",
+                                                                       "Customer Email":  "={{ $json.customer_email }}",
+                                                                       "Customer Message":  "={{ $json.customer_message }}",
+                                                                       "Inquiry Category":  "={{ $json.inquiry_category }}",
+                                                                       "AI Analysis":  "={{ $json.business_need }}",
+                                                                       "AI Category":  "={{ $json.category }}",
+                                                                       "Urgency":  "={{ $json.urgency }}",
+                                                                       "Business Need":  "={{ $json.business_need }}",
+                                                                       "Urgency Reason":  "={{ $json.urgency_reason }}",
+                                                                       "Lead Priority":  "={{ $json.lead_priority }}",
+                                                                       "Submission Timestamp":  "={{ $json.submission_timestamp }}",
+                                                                       "Customer Duplicate Status":  "={{ $json.customer_duplicate_status }}",
+                                                                       "Normalized Email":  "={{ $json.normalized_email }}"
+                                                                   },
+                                                         "matchingColumns":  [
+                                                                                 "Submission Timestamp"
+                                                                             ],
+                                                         "schema":  [
+                                                                        {
+                                                                            "id":  "Customer Name",
+                                                                            "displayName":  "Customer Name",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true,
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "Customer Email",
+                                                                            "displayName":  "Customer Email",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true,
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "Customer Message",
+                                                                            "displayName":  "Customer Message",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true,
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "Inquiry Category",
+                                                                            "displayName":  "Inquiry Category",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true,
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "AI Analysis",
+                                                                            "displayName":  "AI Analysis",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true,
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "AI Category",
+                                                                            "displayName":  "AI Category",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true,
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "Urgency",
+                                                                            "displayName":  "Urgency",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true,
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "Business Need",
+                                                                            "displayName":  "Business Need",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true,
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "Urgency Reason",
+                                                                            "displayName":  "Urgency Reason",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true,
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "Lead Priority",
+                                                                            "displayName":  "Lead Priority",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true,
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "Submission Timestamp",
+                                                                            "displayName":  "Submission Timestamp",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true,
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "Customer Duplicate Status",
+                                                                            "displayName":  "Customer Duplicate Status",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true,
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "Normalized Email",
+                                                                            "displayName":  "Normalized Email",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true,
+                                                                            "removed":  false
+                                                                        }
+                                                                    ],
+                                                         "attemptToConvertTypes":  false,
+                                                         "convertFieldsToString":  false
+                                                     },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.googleSheets",
+                      "typeVersion":  4.7,
+                      "position":  [
+                                       1952,
+                                       -336
+                                   ],
+                      "id":  "f1ac9668-74aa-40a2-9200-6faf0bba7572",
+                      "name":  "Append or update row in sheet"
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "appendOrUpdate",
+                                         "documentId":  {
+                                                            "__rl":  true,
+                                                            "value":  "12J9CJunJbqajtCzhigV7XS2FpDLZ_J-1IpMxVfGH3Zc",
+                                                            "mode":  "list",
+                                                            "cachedResultName":  "n8n Customer Inquiry Database",
+                                                            "cachedResultUrl":  "https://docs.google.com/spreadsheets/d/12J9CJunJbqajtCzhigV7XS2FpDLZ_J-1IpMxVfGH3Zc/edit?usp=drivesdk"
+                                                        },
+                                         "sheetName":  {
+                                                           "__rl":  true,
+                                                           "value":  "gid=0",
+                                                           "mode":  "list",
+                                                           "cachedResultName":  "Sheet1",
+                                                           "cachedResultUrl":  "https://docs.google.com/spreadsheets/d/12J9CJunJbqajtCzhigV7XS2FpDLZ_J-1IpMxVfGH3Zc/edit#gid=0"
+                                                       },
+                                         "columns":  {
+                                                         "mappingMode":  "defineBelow",
+                                                         "value":  {
+                                                                       "Customer Name":  "={{ $(\u0027Edit Fields\u0027).item.json.customer_name }}",
+                                                                       "Customer Email":  "={{ $(\u0027Edit Fields\u0027).item.json.customer_email }}",
+                                                                       "Customer Message":  "={{ $(\u0027Edit Fields\u0027).item.json.customer_message }}",
+                                                                       "Inquiry Category":  "={{ $json.inquiry_category }}",
+                                                                       "Lead Priority":  "={{ $json[\u0027Lead Priority\u0027] }}",
+                                                                       "Urgency Reason":  "={{ $json[\u0027Urgency Reason\u0027] }}",
+                                                                       "Business Need":  "={{ $json[\u0027Business Need\u0027] }}",
+                                                                       "Urgency":  "={{ $json.Urgency }}",
+                                                                       "AI Analysis":  "={{ $json[\u0027AI Analysis\u0027] }}",
+                                                                       "AI Category":  "={{ $json[\u0027AI Category\u0027] }}",
+                                                                       "Submission Timestamp":  "={{ $json.submission_timestamp }}",
+                                                                       "Customer Duplicate Status":  "={{ $json.customer_duplicate_status }}",
+                                                                       "Normalized Email":  "={{ $json.normalized_email }}"
+                                                                   },
+                                                         "matchingColumns":  [
+                                                                                 "Submission Timestamp"
+                                                                             ],
+                                                         "schema":  [
+                                                                        {
+                                                                            "id":  "Customer Name",
+                                                                            "displayName":  "Customer Name",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true,
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "Customer Email",
+                                                                            "displayName":  "Customer Email",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true,
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "Customer Message",
+                                                                            "displayName":  "Customer Message",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true,
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "Inquiry Category",
+                                                                            "displayName":  "Inquiry Category",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true,
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "AI Analysis",
+                                                                            "displayName":  "AI Analysis",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true,
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "AI Category",
+                                                                            "displayName":  "AI Category",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true,
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "Urgency",
+                                                                            "displayName":  "Urgency",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true,
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "Business Need",
+                                                                            "displayName":  "Business Need",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true,
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "Urgency Reason",
+                                                                            "displayName":  "Urgency Reason",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true,
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "Lead Priority",
+                                                                            "displayName":  "Lead Priority",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true,
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "Submission Timestamp",
+                                                                            "displayName":  "Submission Timestamp",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true,
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "Customer Duplicate Status",
+                                                                            "displayName":  "Customer Duplicate Status",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true,
+                                                                            "removed":  false
+                                                                        },
+                                                                        {
+                                                                            "id":  "Normalized Email",
+                                                                            "displayName":  "Normalized Email",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true,
+                                                                            "removed":  false
+                                                                        }
+                                                                    ],
+                                                         "attemptToConvertTypes":  false,
+                                                         "convertFieldsToString":  false
+                                                     },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.googleSheets",
+                      "typeVersion":  4.7,
+                      "position":  [
+                                       1952,
+                                       96
+                                   ],
+                      "id":  "2348a658-5885-4e12-b203-7a493bec9b3c",
+                      "name":  "Append or update row in sheet1"
+                  },
+                  {
+                      "parameters":  {
+                                         "documentId":  {
+                                                            "__rl":  true,
+                                                            "value":  "12J9CJunJbqajtCzhigV7XS2FpDLZ_J-1IpMxVfGH3Zc",
+                                                            "mode":  "list",
+                                                            "cachedResultName":  "n8n Customer Inquiry Database",
+                                                            "cachedResultUrl":  "https://docs.google.com/spreadsheets/d/12J9CJunJbqajtCzhigV7XS2FpDLZ_J-1IpMxVfGH3Zc/edit?usp=drivesdk"
+                                                        },
+                                         "sheetName":  {
+                                                           "__rl":  true,
+                                                           "value":  "gid=0",
+                                                           "mode":  "list",
+                                                           "cachedResultName":  "Sheet1",
+                                                           "cachedResultUrl":  "https://docs.google.com/spreadsheets/d/12J9CJunJbqajtCzhigV7XS2FpDLZ_J-1IpMxVfGH3Zc/edit#gid=0"
+                                                       },
+                                         "filtersUI":  {
+                                                           "values":  [
+                                                                          {
+                                                                              "lookupColumn":  "Normalized Email",
+                                                                              "lookupValue":  "={{ $json.normalized_email }}"
+                                                                          }
+                                                                      ]
+                                                       },
+                                         "options":  {
+                                                         "returnFirstMatch":  true
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.googleSheets",
+                      "typeVersion":  4.7,
+                      "position":  [
+                                       656,
+                                       96
+                                   ],
+                      "id":  "42ff77d3-eb8e-41b3-b4e9-3edb960718fb",
+                      "name":  "Get row(s) in sheet",
+                      "alwaysOutputData":  true
+                  },
+                  {
+                      "parameters":  {
+                                         "mode":  "combine",
+                                         "advanced":  true,
+                                         "mergeByFields":  {
+                                                               "values":  [
+                                                                              {
+                                                                                  "field1":  "normalized_email",
+                                                                                  "field2":  "Normalized Email"
+                                                                              }
+                                                                          ]
+                                                           },
+                                         "joinMode":  "enrichInput1",
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.merge",
+                      "typeVersion":  3.2,
+                      "position":  [
+                                       880,
+                                       0
+                                   ],
+                      "id":  "030b8daa-69a3-4411-a6fd-d9e0ec3ea80c",
+                      "name":  "Merge1"
+                  },
+                  {
+                      "parameters":  {
+                                         "conditions":  {
+                                                            "options":  {
+                                                                            "caseSensitive":  true,
+                                                                            "leftValue":  "",
+                                                                            "typeValidation":  "strict",
+                                                                            "version":  4
+                                                                        },
+                                                            "conditions":  [
+                                                                               {
+                                                                                   "id":  "c5b0f7c3-2d96-4de8-b92b-cb0285eb0753",
+                                                                                   "leftValue":  "={{ $json.lead_priority }}",
+                                                                                   "rightValue":  "Hot",
+                                                                                   "operator":  {
+                                                                                                    "type":  "string",
+                                                                                                    "operation":  "equals",
+                                                                                                    "name":  "filter.operator.equals"
+                                                                                                }
+                                                                               },
+                                                                               {
+                                                                                   "id":  "dee8434b-1054-4787-8822-d25a0875ba93",
+                                                                                   "leftValue":  "",
+                                                                                   "rightValue":  "",
+                                                                                   "operator":  {
+                                                                                                    "type":  "string",
+                                                                                                    "operation":  "equals",
+                                                                                                    "name":  "filter.operator.equals"
+                                                                                                }
+                                                                               }
+                                                                           ],
+                                                            "combinator":  "and"
+                                                        },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.if",
+                      "typeVersion":  2.4,
+                      "position":  [
+                                       1952,
+                                       -192
+                                   ],
+                      "id":  "ee91a93b-6f41-45f2-9fd6-9fcc0c6578f4",
+                      "name":  "If1"
+                  },
+                  {
+                      "parameters":  {
+                                         "resource":  "draft",
+                                         "subject":  "={{ \u0027Following up on your inquiry, \u0027 + $json.customer_name }}",
+                                         "message":  "={{\n\u0027Hi \u0027 + $json.customer_name + \u0027,\\n\\nThank you for contacting Digital Growth Agency. We received your inquiry and would be happy to discuss your project in more detail.\\n\\nOur team will review your requirements and follow up with you shortly.\\n\\nBest regards,\\nDigital Growth Agency\u0027\n}}",
+                                         "options":  {
+                                                         "sendTo":  "={{ $json.customer_email }}"
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.gmail",
+                      "typeVersion":  2.2,
+                      "position":  [
+                                       2224,
+                                       -208
+                                   ],
+                      "id":  "f8cd5e0e-6d6a-4f43-82ea-3b130affcc6f",
+                      "name":  "Create a draft",
+                      "webhookId":  "cc553e47-a16d-489c-ad0d-b2bc7a3b920d"
+                  },
+                  {
+                      "parameters":  {
+                                         "jsCode":  "\nconst items = $input.all();\n\nreturn items.map(item =\u003e {\n  const data = { ...item.json };\n\n  const message = String(data.customer_message || \"\").trim();\n  const text = message.toLowerCase();\n\n  // Determine inquiry category\n  let category = \"General Inquiry\";\n\n  if (!message) {\n    category = \"Other\";\n  } else if (/\\b(marketing|advertising|seo|social media|promotion)\\b/i.test(text)) {\n    category = \"Marketing\";\n  } else if (/\\b(website|web site|webpage|web page|redesign)\\b/i.test(text)) {\n    category = \"Website Design\";\n  }\n\n  // Determine urgency\n  let urgency = \"Low\";\n\n  const highPattern =\n    /\\b(within 24 hours|within 24 hrs|today|immediately|right now|asap|emergency|tomorrow)\\b/i;\n\n  const mediumPattern =\n    /\\b(next week|next month|in \\d+ days|by \\w+day|by \\d{1,2}[/-]\\d{1,2})\\b/i;\n\n  if (highPattern.test(text)) {\n    urgency = \"High\";\n  } else if (mediumPattern.test(text)) {\n    urgency = \"Medium\";\n  }\n\n  // Describe the business need\n  let businessNeed =\n    \"The customer\u0027s specific business need requires review.\";\n\n  if (category === \"Website Design\") {\n    businessNeed =\n      \"The customer is requesting website design or development services.\";\n  } else if (category === \"Marketing\") {\n    businessNeed =\n      \"The customer is requesting marketing or promotional services.\";\n  } else if (category === \"General Inquiry\") {\n    businessNeed =\n      \"The customer is asking a general question about the business or its services.\";\n  }\n\n  // Explain urgency\n  let urgencyReason =\n    \"No recognized urgent deadline was identified.\";\n\n  if (urgency === \"High\") {\n    urgencyReason =\n      \"The customer mentioned an immediate or near-term deadline.\";\n  } else if (urgency === \"Medium\") {\n    urgencyReason =\n      \"The customer mentioned a specific upcoming deadline.\";\n  }\n\n  // Determine lead priority\n  let leadPriority = \"Cold\";\n\n  if (urgency === \"High\") {\n    leadPriority = \"Hot\";\n  } else if (urgency === \"Medium\") {\n    leadPriority = \"Warm\";\n  }\n\n  // Update both new fields and CRM column fields\n  data.inquiry_category = category;\n  data.category = category;\n  data[\"Inquiry Category\"] = category;\n  data[\"AI Category\"] = category;\n  data[\"AI Analysis\"] = businessNeed;\n\n  data.urgency = urgency;\n  data[\"Urgency\"] = urgency;\n\n  data.business_need = businessNeed;\n  data[\"Business Need\"] = businessNeed;\n\n  data.urgency_reason = urgencyReason;\n  data[\"Urgency Reason\"] = urgencyReason;\n\n  data.lead_priority = leadPriority;\n  data[\"Lead Priority\"] = leadPriority;\n\n  return { json: data };\n});\n"
+                                     },
+                      "type":  "n8n-nodes-base.code",
+                      "typeVersion":  2,
+                      "position":  [
+                                       1600,
+                                       96
+                                   ],
+                      "id":  "85244b5c-2584-41b4-bac8-fd70c541037f",
+                      "name":  "Code in JavaScript1"
+                  }
+              ],
+    "pinData":  {
+
+                },
+    "connections":  {
+                        "Edit Fields":  {
+                                            "main":  [
+                                                         [
+                                                             {
+                                                                 "node":  "Get row(s) in sheet",
+                                                                 "type":  "main",
+                                                                 "index":  0
+                                                             },
+                                                             {
+                                                                 "node":  "Merge1",
+                                                                 "type":  "main",
+                                                                 "index":  0
+                                                             }
+                                                         ]
+                                                     ]
+                                        },
+                        "If":  {
+                                   "main":  [
+                                                [
+                                                    {
+                                                        "node":  "Edit Fields1",
+                                                        "type":  "main",
+                                                        "index":  0
+                                                    }
+                                                ],
+                                                [
+                                                    {
+                                                        "node":  "Edit Fields2",
+                                                        "type":  "main",
+                                                        "index":  0
+                                                    }
+                                                ]
+                                            ]
+                               },
+                        "Edit Fields1":  {
+                                             "main":  [
+                                                          [
+                                                              {
+                                                                  "node":  "HTTP Request",
+                                                                  "type":  "main",
+                                                                  "index":  0
+                                                              },
+                                                              {
+                                                                  "node":  "Merge",
+                                                                  "type":  "main",
+                                                                  "index":  0
+                                                              }
+                                                          ]
+                                                      ]
+                                         },
+                        "Edit Fields2":  {
+                                             "main":  [
+                                                          [
+                                                              {
+                                                                  "node":  "Code in JavaScript1",
+                                                                  "type":  "main",
+                                                                  "index":  0
+                                                              }
+                                                          ]
+                                                      ]
+                                         },
+                        "HTTP Request":  {
+                                             "main":  [
+                                                          [
+                                                              {
+                                                                  "node":  "Code in JavaScript",
+                                                                  "type":  "main",
+                                                                  "index":  0
+                                                              }
+                                                          ]
+                                                      ]
+                                         },
+                        "Merge":  {
+                                      "main":  [
+                                                   [
+                                                       {
+                                                           "node":  "If1",
+                                                           "type":  "main",
+                                                           "index":  0
+                                                       },
+                                                       {
+                                                           "node":  "Append or update row in sheet",
+                                                           "type":  "main",
+                                                           "index":  0
+                                                       }
+                                                   ]
+                                               ]
+                                  },
+                        "Code in JavaScript":  {
+                                                   "main":  [
+                                                                [
+                                                                    {
+                                                                        "node":  "Merge",
+                                                                        "type":  "main",
+                                                                        "index":  1
+                                                                    }
+                                                                ]
+                                                            ]
+                                               },
+                        "Google Sheets Trigger":  {
+                                                      "main":  [
+                                                                   [
+                                                                       {
+                                                                           "node":  "Edit Fields",
+                                                                           "type":  "main",
+                                                                           "index":  0
+                                                                       }
+                                                                   ]
+                                                               ]
+                                                  },
+                        "Get row(s) in sheet":  {
+                                                    "main":  [
+                                                                 [
+                                                                     {
+                                                                         "node":  "Merge1",
+                                                                         "type":  "main",
+                                                                         "index":  1
+                                                                     }
+                                                                 ]
+                                                             ]
+                                                },
+                        "Merge1":  {
+                                       "main":  [
+                                                    [
+                                                        {
+                                                            "node":  "If",
+                                                            "type":  "main",
+                                                            "index":  0
+                                                        }
+                                                    ]
+                                                ]
+                                   },
+                        "Append or update row in sheet":  {
+                                                              "main":  [
+                                                                           [
+
+                                                                           ]
+                                                                       ]
+                                                          },
+                        "If1":  {
+                                    "main":  [
+                                                 [
+                                                     {
+                                                         "node":  "Create a draft",
+                                                         "type":  "main",
+                                                         "index":  0
+                                                     }
+                                                 ],
+                                                 [
+
+                                                 ]
+                                             ]
+                                },
+                        "Code in JavaScript1":  {
+                                                    "main":  [
+                                                                 [
+                                                                     {
+                                                                         "node":  "Append or update row in sheet1",
+                                                                         "type":  "main",
+                                                                         "index":  0
+                                                                     },
+                                                                     {
+                                                                         "node":  "If1",
+                                                                         "type":  "main",
+                                                                         "index":  0
+                                                                     }
+                                                                 ]
+                                                             ]
+                                                }
+                    },
+    "active":  true,
+    "settings":  {
+                     "executionOrder":  "v1",
+                     "binaryMode":  "separate"
+                 },
+    "versionId":  "4663ee69-8b0c-450e-b226-c4e44b67cab8",
+    "meta":  {
+                 "templateCredsSetupCompleted":  true,
+                 "instanceId":  "0f89fdfc872e2e55c5e41db7765c5a130dcc5f24f3a26ddedaece3112b028249"
+             },
+    "nodeGroups":  [
+
+                   ],
+    "id":  "tmqmrPvMuNTITPD4",
+    "tags":  [
+
+             ]
+}

@@ -1,0 +1,153 @@
+﻿{
+    "name":  "Customer Inquiry Automation - Error Handler",
+    "nodes":  [
+                  {
+                      "parameters":  {
+
+                                     },
+                      "type":  "n8n-nodes-base.errorTrigger",
+                      "typeVersion":  1,
+                      "position":  [
+                                       0,
+                                       0
+                                   ],
+                      "id":  "a57c7ec2-8376-4e12-937c-8db7b2cfa614",
+                      "name":  "Error Trigger"
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "append",
+                                         "documentId":  {
+                                                            "__rl":  true,
+                                                            "value":  "11RLvm64fLhZktbB_FltljbdtICVS7j6aUAM0j1Pz-DU",
+                                                            "mode":  "list",
+                                                            "cachedResultName":  "Customer Inquiry Automation - Error Logs",
+                                                            "cachedResultUrl":  "https://docs.google.com/spreadsheets/d/11RLvm64fLhZktbB_FltljbdtICVS7j6aUAM0j1Pz-DU/edit?usp=drivesdk"
+                                                        },
+                                         "sheetName":  {
+                                                           "__rl":  true,
+                                                           "value":  "gid=0",
+                                                           "mode":  "list",
+                                                           "cachedResultName":  "Error Logs",
+                                                           "cachedResultUrl":  "https://docs.google.com/spreadsheets/d/11RLvm64fLhZktbB_FltljbdtICVS7j6aUAM0j1Pz-DU/edit#gid=0"
+                                                       },
+                                         "columns":  {
+                                                         "mappingMode":  "defineBelow",
+                                                         "value":  {
+                                                                       "Error Time":  "={{ $now.toISO() }}",
+                                                                       "Failed Workflow":  "={{ $json.workflow.name }}",
+                                                                       "Execution ID":  "={{ $json.execution.id }}",
+                                                                       "Error Message":  "={{ $json.execution.error.message }}",
+                                                                       "Failed Node":  "={{ $json.execution.lastNodeExecuted }}",
+                                                                       "Execution URL":  "={{ $json.execution.url }}"
+                                                                   },
+                                                         "matchingColumns":  [
+
+                                                                             ],
+                                                         "schema":  [
+                                                                        {
+                                                                            "id":  "Error Time",
+                                                                            "displayName":  "Error Time",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Failed Workflow",
+                                                                            "displayName":  "Failed Workflow",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Execution ID",
+                                                                            "displayName":  "Execution ID",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Error Message",
+                                                                            "displayName":  "Error Message",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Failed Node",
+                                                                            "displayName":  "Failed Node",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        },
+                                                                        {
+                                                                            "id":  "Execution URL",
+                                                                            "displayName":  "Execution URL",
+                                                                            "required":  false,
+                                                                            "defaultMatch":  false,
+                                                                            "display":  true,
+                                                                            "type":  "string",
+                                                                            "canBeUsedToMatch":  true
+                                                                        }
+                                                                    ],
+                                                         "attemptToConvertTypes":  false,
+                                                         "convertFieldsToString":  false
+                                                     },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.googleSheets",
+                      "typeVersion":  4.7,
+                      "position":  [
+                                       224,
+                                       0
+                                   ],
+                      "id":  "3c13a173-c095-4121-a1ab-a64049cf1d7b",
+                      "name":  "Append row in sheet"
+                  }
+              ],
+    "pinData":  {
+
+                },
+    "connections":  {
+                        "Error Trigger":  {
+                                              "main":  [
+                                                           [
+                                                               {
+                                                                   "node":  "Append row in sheet",
+                                                                   "type":  "main",
+                                                                   "index":  0
+                                                               }
+                                                           ]
+                                                       ]
+                                          }
+                    },
+    "active":  true,
+    "settings":  {
+                     "executionOrder":  "v1",
+                     "binaryMode":  "separate"
+                 },
+    "versionId":  "f88a3a3d-ecb4-497f-9d7f-5cf5df11f356",
+    "meta":  {
+                 "templateCredsSetupCompleted":  true,
+                 "instanceId":  "0f89fdfc872e2e55c5e41db7765c5a130dcc5f24f3a26ddedaece3112b028249"
+             },
+    "nodeGroups":  [
+
+                   ],
+    "id":  "P6d7Uo9BX1yHys1j",
+    "tags":  [
+
+             ]
+}
